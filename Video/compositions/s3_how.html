@@ -1,0 +1,122 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #14532d;
+      font-family: "Inter", sans-serif;
+      color: #faf8f3;
+      overflow: hidden;
+    }
+    .safe {
+      position: absolute;
+      inset: 84px 110px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .kicker {
+      font-family: "Space Mono", monospace;
+      font-size: 22px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #f59e0b;
+      margin-bottom: 12px;
+    }
+    .title {
+      font-family: "Outfit", sans-serif;
+      font-size: 64px;
+      font-weight: 800;
+      margin: 0 0 56px 0;
+    }
+    .track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+    }
+    .line {
+      position: absolute;
+      top: 52px;
+      left: 60px;
+      right: 60px;
+      height: 4px;
+      background: rgba(245, 158, 11, 0.45);
+      transform-origin: left center;
+    }
+    .card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      border-radius: 24px;
+      padding: 32px 26px;
+    }
+    .num {
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      background: #d97706;
+      color: #ffffff;
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .step-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    .step-sub {
+      font-size: 22px;
+      line-height: 1.4;
+      color: #d1fae5;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s3_how" data-width="1920" data-height="1080">
+    <div id="s3_main" class="clip safe" data-start="0" data-duration="12">
+      <div class="kicker">How It Works</div>
+      <h2 class="title">From one phone call to problem solved</h2>
+
+      <div class="track">
+        <div id="s3_line" class="line"></div>
+        <div id="s3_step1" class="card">
+          <div class="num">1</div>
+          <div class="step-title">You call</div>
+          <div class="step-sub">Any keypad or smartphone. Speak in your own language.</div>
+        </div>
+        <div id="s3_step2" class="card">
+          <div class="num">2</div>
+          <div class="step-title">It finds what&apos;s blocking you</div>
+          <div class="step-sub">Asks short questions one at a time to diagnose the issue.</div>
+        </div>
+        <div id="s3_step3" class="card">
+          <div class="num">3</div>
+          <div class="step-title">Family sends documents</div>
+          <div class="step-sub">Passbook photo checked by AI for name or record mismatches.</div>
+        </div>
+        <div id="s3_step4" class="card">
+          <div class="num">4</div>
+          <div class="step-title">Calls back until sorted</div>
+          <div class="step-sub">Clear action plan, plus a follow-up call days later.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s3_line", { scaleX: 0 }, { scaleX: 1, duration: 5.0, ease: "power2.out" }, 0.6);
+    tl.fromTo("#s3_step1", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.5);
+    tl.fromTo("#s3_step2", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 2.2);
+    tl.fromTo("#s3_step3", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 4.0);
+    tl.fromTo("#s3_step4", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 5.8);
+    window.__timelines["s3_how"] = tl;
+  </script>
+</template>

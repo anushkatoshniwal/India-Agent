@@ -1,0 +1,180 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0b1810;
+      font-family: "Inter", sans-serif;
+      color: #faf8f3;
+      overflow: hidden;
+    }
+    .bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.22;
+    }
+    .safe {
+      position: absolute;
+      inset: 84px 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .kicker {
+      font-family: "Space Mono", monospace;
+      font-size: 22px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #f59e0b;
+      margin-bottom: 18px;
+    }
+    .hero-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 86px;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .sub-line {
+      font-size: 40px;
+      font-weight: 600;
+      color: #e5dfd3;
+      margin-top: 20px;
+    }
+    .stamp {
+      display: inline-block;
+      margin-top: 28px;
+      padding: 14px 44px;
+      border: 6px solid #ef4444;
+      color: #ef4444;
+      font-family: "Outfit", sans-serif;
+      font-size: 72px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      border-radius: 14px;
+      background: rgba(239, 68, 68, 0.12);
+    }
+    .chips-row {
+      display: flex;
+      gap: 22px;
+      margin-top: 38px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .chip {
+      padding: 18px 32px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 2px solid rgba(245, 158, 11, 0.45);
+      font-size: 30px;
+      font-weight: 700;
+      color: #faf8f3;
+    }
+    .portal-row {
+      display: flex;
+      gap: 28px;
+      margin-top: 36px;
+    }
+    .portal-card {
+      padding: 22px 34px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      font-size: 28px;
+      font-weight: 700;
+      color: #e5dfd3;
+    }
+    .stat-num {
+      font-family: "Outfit", sans-serif;
+      font-size: 136px;
+      font-weight: 900;
+      color: #f59e0b;
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 44px;
+      font-weight: 700;
+      margin-top: 16px;
+    }
+    .stat-src {
+      font-family: "Space Mono", monospace;
+      font-size: 20px;
+      color: #9ca3af;
+      margin-top: 18px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s1_hook" data-width="1920" data-height="1080">
+    <img id="s1_bg" class="bg-photo" src="assets/images/farmer.webp" alt="Farmer in Maharashtra" />
+
+    <!-- Beat 1: 0:00 - 0:06 -->
+    <div id="s1_beat1" class="clip safe" data-start="0" data-duration="6">
+      <div id="s1_b1_inner">
+        <div class="kicker">Wadgaon · Pune · Maharashtra</div>
+        <h1 class="hero-title">Ramesh Patil. Farmer.</h1>
+        <div id="s1_pm_row" class="sub-line">PM-KISAN ₹2,000 installment:</div>
+        <div id="s1_stamp_wrap">
+          <span class="stamp">STOPPED</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beat 2: 0:06 - 0:11 -->
+    <div id="s1_beat2" class="clip safe" data-start="6" data-duration="5">
+      <div id="s1_b2_inner">
+        <h2 class="hero-title" style="font-size: 74px;">Why? Nobody tells him.</h2>
+        <div class="chips-row">
+          <div id="s1_chip1" class="chip">eKYC pending</div>
+          <div id="s1_chip2" class="chip">Name mismatch</div>
+          <div id="s1_chip3" class="chip">Aadhaar–bank not linked</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beat 3: 0:11 - 0:15 -->
+    <div id="s1_beat3" class="clip safe" data-start="11" data-duration="4">
+      <div id="s1_b3_inner">
+        <h2 class="hero-title" style="font-size: 66px;">
+          Every fix assumes a smartphone, an app, and English.
+        </h2>
+        <div class="portal-row">
+          <div id="s1_p1" class="portal-card">Web Portal</div>
+          <div id="s1_p2" class="portal-card">Mobile App</div>
+          <div id="s1_p3" class="portal-card">English Forms</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beat 4: 0:15 - 0:18 -->
+    <div id="s1_beat4" class="clip safe" data-start="15" data-duration="3">
+      <div id="s1_b4_inner">
+        <div class="stat-num">~350M</div>
+        <div class="stat-label">Indians still use feature phones</div>
+        <div class="stat-src">Counterpoint, via TechCrunch</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s1_bg", { scale: 1.0 }, { scale: 1.08, duration: 18, ease: "none" }, 0);
+    tl.fromTo("#s1_b1_inner", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.3);
+    tl.fromTo("#s1_stamp_wrap", { opacity: 0, scale: 1.8, rotation: -8 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.25, ease: "back.out(1.7)" }, 3.1);
+    tl.fromTo("#s1_b2_inner", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 6.0);
+    tl.fromTo("#s1_chip1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 6.5);
+    tl.fromTo("#s1_chip2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 7.0);
+    tl.fromTo("#s1_chip3", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 7.5);
+    tl.fromTo("#s1_b3_inner", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 11.0);
+    tl.fromTo("#s1_p1", { y: 0, rotation: 0, opacity: 1 }, { y: 120, rotation: -12, opacity: 0.15, duration: 0.9, ease: "power2.in" }, 12.6);
+    tl.fromTo("#s1_p2", { y: 0, rotation: 0, opacity: 1 }, { y: 140, rotation: 10, opacity: 0.15, duration: 0.9, ease: "power2.in" }, 12.8);
+    tl.fromTo("#s1_p3", { y: 0, rotation: 0, opacity: 1 }, { y: 130, rotation: -8, opacity: 0.15, duration: 0.9, ease: "power2.in" }, 13.0);
+    tl.fromTo("#s1_b4_inner", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, 15.0);
+    window.__timelines["s1_hook"] = tl;
+  </script>
+</template>

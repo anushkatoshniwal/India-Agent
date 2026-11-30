@@ -1,0 +1,228 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #faf8f3;
+      font-family: "Inter", sans-serif;
+      color: #14221a;
+      overflow: hidden;
+    }
+    .safe {
+      position: absolute;
+      inset: 68px 96px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 36px;
+      align-items: stretch;
+    }
+    .panel {
+      background: #ffffff;
+      border: 2px solid #e5dfd3;
+      border-radius: 24px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #f1ede4;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+    .panel-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+    }
+    .sub {
+      font-size: 16px;
+      color: #4b5b52;
+    }
+    .upload-btn {
+      padding: 12px 22px;
+      border-radius: 12px;
+      background: #ecfdf5;
+      border: 2px solid #14532d;
+      color: #14532d;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .passbook-box {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid #e5dfd3;
+      height: 310px;
+      background: #faf8f3;
+    }
+    .passbook-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .scan-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 6px;
+      background: #10b981;
+      box-shadow: 0 0 24px #10b981;
+    }
+    .fields-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .field {
+      background: #faf8f3;
+      border: 1px solid #e5dfd3;
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+    .f-label {
+      font-size: 14px;
+      color: #4b5b52;
+    }
+    .f-val {
+      font-family: "Space Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .mismatch {
+      background: #fef2f2;
+      border: 3px solid #dc2626;
+      border-radius: 16px;
+      padding: 18px 22px;
+      color: #7f1d1d;
+      margin-bottom: 18px;
+    }
+    .mismatch-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 24px;
+      font-weight: 900;
+    }
+    .mismatch-detail {
+      font-size: 20px;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+    .plan-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #faf8f3;
+      border: 1px solid #e5dfd3;
+      margin-bottom: 12px;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .plan-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: #14532d;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s4b_doccheck" data-width="1920" data-height="1080">
+    <div id="s4b_main" class="clip safe" data-start="0" data-duration="12.5">
+      <!-- Left: Upload + Passbook Scan + Extracted Fields -->
+      <div class="panel">
+        <div>
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Documents</div>
+              <div class="sub">Family member upload (production: via WhatsApp)</div>
+            </div>
+            <div id="s4b_btn" class="upload-btn">Upload document</div>
+          </div>
+
+          <div id="s4b_pb_wrap" class="passbook-box">
+            <img class="passbook-img" src="assets/images/passbook.png" alt="Sample bank passbook" />
+            <div id="s4b_scan" class="scan-line"></div>
+          </div>
+        </div>
+
+        <div class="fields-grid">
+          <div id="s4b_f1" class="field">
+            <div class="f-label">Account Holder Name</div>
+            <div class="f-val">RAMESH P.</div>
+          </div>
+          <div id="s4b_f2" class="field">
+            <div class="f-label">Bank</div>
+            <div class="f-val">DEMO GRAMIN BANK</div>
+          </div>
+          <div id="s4b_f3" class="field">
+            <div class="f-label">IFSC</div>
+            <div class="f-val">DEMO0001234</div>
+          </div>
+          <div id="s4b_f4" class="field">
+            <div class="f-label">Account (Last 4)</div>
+            <div class="f-val">&bull;&bull;&bull;&bull; 4521</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Mismatch Alert + Action Plan -->
+      <div class="panel">
+        <div>
+          <div id="s4b_mismatch" class="mismatch">
+            <div class="mismatch-title">MISMATCH DETECTED</div>
+            <div class="mismatch-detail">Passbook &ldquo;RAMESH P.&rdquo; &ne; Aadhaar &ldquo;Ramesh Patil&rdquo;</div>
+          </div>
+
+          <div class="panel-head" style="margin-top: 8px;">
+            <div class="panel-title">Action Plan</div>
+            <div class="sub">Next steps for Ramesh</div>
+          </div>
+
+          <div id="s4b_p1" class="plan-item">
+            <span class="plan-num">1</span>
+            <span>Visit your home bank branch to correct the name so bank and Aadhaar records match (Ramesh Patil).</span>
+          </div>
+          <div id="s4b_p2" class="plan-item">
+            <span class="plan-num">2</span>
+            <span>Confirm your eKYC status on the PM-KISAN portal or at the nearest CSC (carry Aadhaar).</span>
+          </div>
+          <div id="s4b_p3" class="plan-item">
+            <span class="plan-num">3</span>
+            <span>Confirm Aadhaar is seeded (NPCI-mapped) to your bank account. India Agent will call you back.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s4b_btn", { scale: 1 }, { scale: 0.92, duration: 0.15, yoyo: true, repeat: 1 }, 0.8);
+    tl.fromTo("#s4b_pb_wrap", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 1.2);
+    tl.fromTo("#s4b_scan", { y: 0, opacity: 1 }, { y: 304, opacity: 0.2, duration: 1.6, ease: "power1.inOut" }, 1.8);
+    tl.fromTo("#s4b_f1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.25 }, 3.4);
+    tl.fromTo("#s4b_f2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.25 }, 3.7);
+    tl.fromTo("#s4b_f3", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.25 }, 4.0);
+    tl.fromTo("#s4b_f4", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.25 }, 4.3);
+    tl.fromTo("#s4b_mismatch", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 5.8);
+    tl.fromTo("#s4b_p1", { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.3 }, 7.2);
+    tl.fromTo("#s4b_p2", { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.3 }, 8.2);
+    tl.fromTo("#s4b_p3", { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.3 }, 9.2);
+    window.__timelines["s4b_doccheck"] = tl;
+  </script>
+</template>

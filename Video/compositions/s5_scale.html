@@ -1,0 +1,153 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #faf8f3;
+      font-family: "Inter", sans-serif;
+      color: #14221a;
+      overflow: hidden;
+    }
+    .safe {
+      position: absolute;
+      inset: 76px 110px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .kicker {
+      font-family: "Space Mono", monospace;
+      font-size: 20px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #d97706;
+      margin-bottom: 10px;
+    }
+    .title {
+      font-family: "Outfit", sans-serif;
+      font-size: 58px;
+      font-weight: 800;
+      margin: 0 0 28px 0;
+    }
+    .playbooks {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-bottom: 34px;
+    }
+    .pb {
+      background: #ffffff;
+      border: 2px solid #e5dfd3;
+      border-radius: 18px;
+      padding: 22px 18px;
+    }
+    .pb-live {
+      background: #14532d;
+      border-color: #14532d;
+      color: #ffffff;
+    }
+    .pb-tag {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #d97706;
+      margin-bottom: 8px;
+    }
+    .pb-live .pb-tag {
+      color: #fde68a;
+    }
+    .pb-name {
+      font-family: "Outfit", sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+    }
+    .langs {
+      font-size: 28px;
+      font-weight: 700;
+      color: #14532d;
+      margin-bottom: 30px;
+    }
+    .wispr-box {
+      background: #14221a;
+      color: #faf8f3;
+      border-radius: 22px;
+      padding: 28px 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+    .wispr-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      color: #f59e0b;
+    }
+    .code-lines {
+      font-family: "Space Mono", monospace;
+      font-size: 19px;
+      color: #a7f3d0;
+      line-height: 1.5;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s5_scale" data-width="1920" data-height="1080">
+    <div id="s5_main" class="clip safe" data-start="0" data-duration="12">
+      <div class="kicker">Growing Playbooks &amp; Languages</div>
+      <h2 class="title">One caseworker for India&apos;s paperwork</h2>
+
+      <div class="playbooks">
+        <div id="s5_pb1" class="pb pb-live">
+          <div class="pb-tag">Live Now</div>
+          <div class="pb-name">PM-KISAN</div>
+        </div>
+        <div id="s5_pb2" class="pb">
+          <div class="pb-tag">Coming Soon</div>
+          <div class="pb-name">Ration card</div>
+        </div>
+        <div id="s5_pb3" class="pb">
+          <div class="pb-tag">Coming Soon</div>
+          <div class="pb-name">Ayushman</div>
+        </div>
+        <div id="s5_pb4" class="pb">
+          <div class="pb-tag">Coming Soon</div>
+          <div class="pb-name">Pension</div>
+        </div>
+        <div id="s5_pb5" class="pb">
+          <div class="pb-tag">Coming Soon</div>
+          <div class="pb-name">Income cert.</div>
+        </div>
+      </div>
+
+      <div id="s5_langs" class="langs">
+        Speaks Marathi &middot; Hindi &middot; English &amp; 10 more Indian languages
+      </div>
+
+      <div id="s5_wispr" class="wispr-box">
+        <div>
+          <div class="wispr-title">Built by voice with Wispr Flow</div>
+          <div style="font-size:20px; color:#e5dfd3; margin-top:6px;">
+            Dictated, engineered, and shipped for India Runs on Voice
+          </div>
+        </div>
+        <div class="code-lines">
+          <div>&gt; Voice &rarr; Next.js + Supabase + Bolna + Gemini</div>
+          <div>&gt; Real Marathi &amp; Hindi phone calls &rarr; Live case page</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s5_pb1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25 }, 0.3);
+    tl.fromTo("#s5_pb2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25 }, 0.6);
+    tl.fromTo("#s5_pb3", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25 }, 0.9);
+    tl.fromTo("#s5_pb4", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25 }, 1.2);
+    tl.fromTo("#s5_pb5", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25 }, 1.5);
+    tl.fromTo("#s5_langs", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35 }, 3.2);
+    tl.fromTo("#s5_wispr", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 }, 5.5);
+    window.__timelines["s5_scale"] = tl;
+  </script>
+</template>

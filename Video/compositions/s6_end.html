@@ -1,0 +1,93 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #14532d;
+      font-family: "Inter", sans-serif;
+      color: #faf8f3;
+      overflow: hidden;
+    }
+    .safe {
+      position: absolute;
+      inset: 84px 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .icon-wrap {
+      width: 150px;
+      height: 150px;
+      border-radius: 34px;
+      overflow: hidden;
+      border: 4px solid #f59e0b;
+      margin-bottom: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .icon-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .brand {
+      font-family: "Outfit", sans-serif;
+      font-size: 88px;
+      font-weight: 900;
+      margin: 0;
+    }
+    .tagline {
+      font-size: 38px;
+      font-weight: 700;
+      color: #fde68a;
+      margin-top: 12px;
+    }
+    .cta {
+      margin-top: 38px;
+      padding: 20px 42px;
+      border-radius: 999px;
+      background: #d97706;
+      color: #ffffff;
+      font-family: "Outfit", sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+    }
+    .url {
+      font-family: "Space Mono", monospace;
+      font-size: 26px;
+      color: #a7f3d0;
+      margin-top: 22px;
+    }
+    .note {
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.65);
+      margin-top: 36px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s6_end" data-width="1920" data-height="1080">
+    <div id="s6_main" class="clip safe" data-start="0" data-duration="10" data-hold="true">
+      <div id="s6_icon" class="icon-wrap">
+        <img src="assets/images/icon.png" alt="India Agent" />
+      </div>
+      <h1 id="s6_brand" class="brand">India Agent</h1>
+      <div id="s6_tag" class="tagline">Sarkari kaam, ek call mein.</div>
+      <div id="s6_cta" class="cta">Call +91 79658 61655</div>
+      <div id="s6_url" class="url">india-agent.vercel.app</div>
+      <div class="note">
+        Scaler &times; Wispr Flow: India Runs on Voice &middot; Not affiliated with any government body
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s6_icon", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 0.2);
+    tl.fromTo("#s6_brand", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 }, 0.5);
+    tl.fromTo("#s6_tag", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35 }, 0.9);
+    tl.fromTo("#s6_cta", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.5)" }, 1.5);
+    tl.fromTo("#s6_url", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 2.0);
+    window.__timelines["s6_end"] = tl;
+  </script>
+</template>
