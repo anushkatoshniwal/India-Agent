@@ -45,6 +45,8 @@ Video/renders/
 Video/.waveform-cache/
 Video/.thumbnails/
 Video/.hyperframes/
+Video/.agents/
+Video/skills-lock.json
 Video/node_modules/
 Video/assets/audio/
 Video/*.MOV

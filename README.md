@@ -5,7 +5,7 @@
 India Agent is an AI caseworker for citizens in India who need help with government paperwork—built for the ~350M Indians on simple keypad phones who cannot use web portals or smartphone apps.
 
 - **Live Demo:** https://india-agent.vercel.app
-- **Helpline (Voice AI):** `+91 79658 61655`
+- **Call the agent:** `+91 79658 61655`
 - **Live Case Page:** https://india-agent.vercel.app/case/demo
 
 ---
